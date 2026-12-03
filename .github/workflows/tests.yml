@@ -24,9 +24,6 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-    env:
-      APP_ENV: testing
-      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/notification_api?sslmode=disable
     steps:
       - uses: actions/checkout@v6
         with:
@@ -36,4 +33,7 @@ jobs:
           go-version-file: go.mod
           cache-dependency-path: go.sum
       - name: Run Go tests
+        env:
+          APP_ENV: testing
+          DATABASE_URL: postgres://postgres:postgres@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/notification_api?sslmode=disable
         run: go test ./... -count=1
